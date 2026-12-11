@@ -1,0 +1,37 @@
+{
+  "name": "vida_ev_cms_automation",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "node scripts/run-tests.js",
+    "test:headed": "node scripts/run-tests.js --headed",
+    "test:headless": "node scripts/run-tests.js --headless",
+    "test:api": "node scripts/run-tests.js tests/api",
+    "test:smoke": "node scripts/run-tests.js --grep @sanity",
+    "test:regression": "node scripts/run-tests.js --grep @regression",
+    "test:report": "node scripts/allure-report.js",
+    "test:report:open": "node scripts/allure-report.js --open"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.11",
+    "allure-commandline": "^2.46.2",
+    "allure-js-commons": "^3.16.0",
+    "allure-playwright": "^3.16.0"
+  },
+  "dependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@faker-js/faker": "^10.6.0",
+    "ajv": "^8.20.0",
+    "csv-parse": "^7.0.3",
+    "dotenv": "^18.0.10",
+    "luxon": "^3.7.2",
+    "mysql2": "^3.26.1",
+    "xlsx": "^0.18.5"
+  }
+}

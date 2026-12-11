@@ -1,0 +1,45 @@
+name: Playwright Tests
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+jobs:
+  test:
+    timeout-minutes: 60
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - uses: actions/setup-node@v4
+      with:
+        node-version: lts/*
+    - name: Install dependencies
+      run: npm ci
+    - name: Install Playwright Browsers
+      run: npx playwright install --with-deps
+    - name: Restore Allure history
+      uses: actions/cache/restore@v4
+      with:
+        path: .allure-history
+        key: allure-history-${{ github.ref_name }}-${{ github.run_id }}
+        restore-keys: |
+          allure-history-${{ github.ref_name }}-
+    - name: Run Playwright tests
+      run: npm test
+    - name: Save Allure history
+      if: always() && !cancelled() && hashFiles('.allure-history/**') != ''
+      uses: actions/cache/save@v4
+      with:
+        path: .allure-history
+        key: allure-history-${{ github.ref_name }}-${{ github.run_id }}
+    - uses: actions/upload-artifact@v4
+      if: ${{ !cancelled() }}
+      with:
+        name: playwright-allure-report
+        path: |
+          allure-report/
+          allure-results/
+          reports/
+          test-results/
+        if-no-files-found: warn
+        retention-days: 30
