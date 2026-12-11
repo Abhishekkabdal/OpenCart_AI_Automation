@@ -13,7 +13,7 @@ import { SearchResultsPage } from "../pages/SearchResultsPage";
 
 dotenv.config();
 
-const APP_URL = process.env.WEB_APP_URL;
+const APP_URL = process.env.example.WEB_APP_URL;
 
 if (!APP_URL) {
   throw new Error("WEB_APP_URL must be set in the environment.");
