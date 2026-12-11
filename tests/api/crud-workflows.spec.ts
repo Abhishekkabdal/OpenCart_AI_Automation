@@ -11,7 +11,7 @@ test.describe("FakeStore CRUD API Workflows", () => {
   const USER_ID = Number(process.env.USER_ID);
   const PRODUCT_ID = Number(process.env.PRODUCT_ID);
 
-  test("POST, PUT, DELETE - Product workflow @master @regression @e2e @api", async ({ request }) => {
+  test("POST, PUT, DELETE - Product workflow @master @regression @api", async ({ request }) => {
     const payload = RandomDataUtil.generateProductPayload();
     const createResponse = await request.post(`${BASE_URL}${Routes.CREATE_PRODUCT}`, { data: payload });
 
@@ -35,7 +35,7 @@ test.describe("FakeStore CRUD API Workflows", () => {
     expect(deleteResponse.status(), "The same product should be deleted at the end of the workflow.").toBe(200);
   });
 
-  test("POST, PUT, DELETE - User workflow @master @regression @e2e @api", async ({ request }) => {
+  test("POST, PUT, DELETE - User workflow @master @regression @api", async ({ request }) => {
     const payload = RandomDataUtil.generateUserPayload();
     const createResponse = await request.post(`${BASE_URL}${Routes.CREATE_USER}`, { data: payload });
 
@@ -58,7 +58,7 @@ test.describe("FakeStore CRUD API Workflows", () => {
     expect(deleteResponse.status(), "The same user should be deleted at the end of the workflow.").toBe(200);
   });
 
-  test("POST, PUT, DELETE - Cart workflow @master @regression @e2e @api", async ({ request }) => {
+  test("POST, PUT, DELETE - Cart workflow @master @regression @api", async ({ request }) => {
     const payload = RandomDataUtil.generateCartPayload(USER_ID, PRODUCT_ID);
     const createResponse = await request.post(`${BASE_URL}${Routes.CREATE_CART}`, { data: payload });
 
