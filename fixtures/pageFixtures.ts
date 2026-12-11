@@ -11,7 +11,7 @@ import { ProductPage } from "../pages/ProductPage";
 import { RegistrationPage } from "../pages/RegistrationPage";
 import { SearchResultsPage } from "../pages/SearchResultsPage";
 
-dotenv.config({ path: ".env.example" });
+dotenv.config();
 
 const APP_URL = process.env.WEB_APP_URL;
 
