@@ -1,45 +1,165 @@
-name: Playwright Tests
+
+# Run manually:
+# GitHub Repository → Actions → Playwright Tests → Run workflow
+
+name: 🎭 Playwright Tests
+
 on:
   push:
-    branches: [ main, master ]
+    branches: [main, master]
+
   pull_request:
-    branches: [ main, master ]
+    branches: [main, master]
+
+  workflow_dispatch:
+    inputs:
+      test_suite:
+        description: "Select test suite"
+        type: choice
+        options:
+          - test:master
+          - test:sanity
+          - test:regression
+          - test:e2e
+          - test:api
+          - test:web
+          - test:datadriven
+        default: test:e2e
+        required: true
+
+      browser:
+        description: "Select browser"
+        type: choice
+        options:
+          - chromium
+        default: chromium
+        required: true
+
+      mode:
+        description: "Run mode"
+        type: choice
+        options:
+          - headless
+          - headed
+        default: headless
+        required: true
+
 jobs:
   test:
+    name: Playwright Tests
     timeout-minutes: 60
-    runs-on: ubuntu-latest
+    runs-on: windows-latest
+
     steps:
-    - uses: actions/checkout@v4
-    - uses: actions/setup-node@v4
-      with:
-        node-version: lts/*
-    - name: Install dependencies
-      run: npm ci
-    - name: Install Playwright Browsers
-      run: npx playwright install --with-deps
-    - name: Restore Allure history
-      uses: actions/cache/restore@v4
-      with:
-        path: .allure-history
-        key: allure-history-${{ github.ref_name }}-${{ github.run_id }}
-        restore-keys: |
-          allure-history-${{ github.ref_name }}-
-    - name: Run Playwright tests
-      run: npm test
-    - name: Save Allure history
-      if: always() && !cancelled() && hashFiles('.allure-history/**') != ''
-      uses: actions/cache/save@v4
-      with:
-        path: .allure-history
-        key: allure-history-${{ github.ref_name }}-${{ github.run_id }}
-    - uses: actions/upload-artifact@v4
-      if: ${{ !cancelled() }}
-      with:
-        name: playwright-allure-report
-        path: |
-          allure-report/
-          allure-results/
-          reports/
-          test-results/
-        if-no-files-found: warn
-        retention-days: 30
+      # 1. Checkout repository
+      - name: 📥 Checkout Repository
+        uses: actions/checkout@v4
+
+      # 2. Setup Node.js
+      - name: 🟢 Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: npm
+
+      # 3. Install dependencies
+      - name: 📦 Install Dependencies
+        run: npm ci
+
+      # 4. Install Playwright browsers
+      - name: 🌐 Install Playwright Browsers
+        run: npx playwright install chromium
+
+      # 5. Create environment file
+      - name: ⚙️ Create .env File
+        shell: pwsh
+        run: Copy-Item .env.example .env
+
+      # 6. Restore Allure history
+      - name: ♻️ Restore Allure History
+        uses: actions/cache/restore@v4
+        with:
+          path: .allure-history
+          key: allure-history-${{ github.ref_name }}-${{ github.run_id }}
+          restore-keys: |
+            allure-history-${{ github.ref_name }}-
+
+      # 7. Run Playwright tests
+      - name: 🎭 Run Playwright Tests
+        shell: pwsh
+        run: |
+          $suite = "${{ inputs.test_suite || 'test:e2e' }}"
+          $browser = "${{ inputs.browser || 'chromium' }}"
+          $mode = "${{ inputs.mode || 'headless' }}"
+
+          $tag = $suite -replace '^test:', ''
+
+          $modeFlag = @()
+          if ($mode -eq 'headed') {
+            $modeFlag = @('--headed')
+          }
+
+          Write-Host "Test Suite: $suite"
+          Write-Host "Browser: $browser"
+          Write-Host "Mode: $mode"
+          Write-Host "Tag: @$tag"
+
+          # CI has no configured OpenCart/MySQL database service.
+          $testArgs = @(
+            'test',
+            '--grep', "@$tag",
+            "--project=$browser",
+            '--grep-invert', '@db'
+          ) + $modeFlag
+          npx.cmd playwright @testArgs
+
+        env:
+          CI: "1"
+
+      # 8. Save Allure history
+      - name: 💾 Save Allure History
+        if: always() && !cancelled() && hashFiles('.allure-history/**') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: .allure-history
+          key: allure-history-${{ github.ref_name }}-${{ github.run_id }}
+
+      # 9. Upload Playwright HTML and JUnit reports
+      - name: 📊 Upload Playwright Reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-reports
+          path: reports/
+          retention-days: 30
+          if-no-files-found: warn
+
+      # 10. Upload generated Allure report
+      - name: 📈 Upload Allure Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: allure-report
+          path: allure-report/
+          retention-days: 30
+          if-no-files-found: warn
+
+      # 11. Upload Allure results
+      - name: 📋 Upload Allure Results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: allure-results
+          path: allure-results/
+          retention-days: 30
+          if-no-files-found: warn
+
+      # 12. Upload test execution results
+      - name: 📁 Upload Test Results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: test-results/
+          retention-days: 30
+          if-no-files-found: warn
