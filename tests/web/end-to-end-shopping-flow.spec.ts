@@ -1,7 +1,7 @@
 /**
  * Test Case: End-to-end customer shopping flow
  *
- * Tags: @master @sanity @regression @web @end-to-end
+ * Tags: @master @sanity @regression @web @e2e
  *
  * Steps:
  * 1) Register a new customer.
@@ -17,7 +17,7 @@ import { Helper } from "../../utils/helper";
 import * as allure from "allure-js-commons";
 
 test(
-  "End-to-end customer shopping flow @master @sanity @regression @web @end-to-end",
+  "End-to-end customer shopping flow @master @sanity @regression @web @e2e",
   async ({
     accountPage,
     cartPage,

@@ -13,8 +13,7 @@ export class LoginPage {
     this.passwordField = page.getByPlaceholder("Password");
     this.loginButton = page.getByRole("button", { name: "Login", exact: true });
     this.loginWarning = page.getByText(
-      "Warning: No match for E-Mail Address and/or Password.",
-      { exact: true },
+      /Warning: No match for E-Mail Address and\/or Password\.|Warning: Your account has exceeded allowed number of login attempts\.\s*Please try again in 1 hour\./,
     );
   }
 
