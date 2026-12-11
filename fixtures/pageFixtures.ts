@@ -11,9 +11,9 @@ import { ProductPage } from "../pages/ProductPage";
 import { RegistrationPage } from "../pages/RegistrationPage";
 import { SearchResultsPage } from "../pages/SearchResultsPage";
 
-dotenv.config();
+dotenv.config({ path: ".env.example" });
 
-const APP_URL = process.env.example.WEB_APP_URL;
+const APP_URL = process.env.WEB_APP_URL;
 
 if (!APP_URL) {
   throw new Error("WEB_APP_URL must be set in the environment.");
