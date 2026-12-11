@@ -27,7 +27,7 @@ export class RegistrationPage {
     this.page = page;
 
     // Initialize locators with CSS selectors
-    this.heading = page.getByRole("heading", { name: "Register Account", exact: true });
+    this.heading = page.getByRole("heading", { name: "Register Account" });
     this.firstNameField = page.getByPlaceholder("First Name");
     this.lastNameField = page.getByPlaceholder("Last Name");
     this.emailField = page.getByPlaceholder("E-Mail");
