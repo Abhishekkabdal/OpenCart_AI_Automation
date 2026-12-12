@@ -24,7 +24,7 @@ on:
           - test:api
           - test:web
           - test:datadriven
-        default: test:e2e
+        default: test:datadriven
         required: true
 
       browser:
