@@ -5,7 +5,7 @@ import * as allure from "allure-js-commons";
 test(
   "Customer registration flow",
   {
-    tag: ["@e2e"],
+    tag: ["@master", "@e2e"],
   },
   async ({ accountPage, homePage, registrationPage }) => {
     await allure.description(

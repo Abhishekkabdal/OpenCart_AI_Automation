@@ -63,6 +63,7 @@ export default defineConfig({
         ],
       },
     ],
+    ["./scripts/allure-report-reporter.js"],
   ],
   use: {
     trace: "retain-on-failure",

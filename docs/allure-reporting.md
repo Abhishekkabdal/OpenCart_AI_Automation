@@ -1,8 +1,9 @@
 # Allure reporting
 
-Playwright writes raw results to `allure-results/`. The test runner generates
-`allure-report/` after every run, including failed runs, then opens it in the
-default browser outside CI.
+Playwright writes raw results to `allure-results/`. The configured report
+reporter generates `allure-report/` after each run, including VS Code Test
+Explorer runs, then opens it in the default browser outside CI. Global teardown
+uses the same finalizer as a fallback without generating duplicate reports.
 
 ## Commands
 

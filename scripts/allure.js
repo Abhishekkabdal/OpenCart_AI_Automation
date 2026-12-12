@@ -8,6 +8,7 @@ const RESULTS_DIR = path.join(ROOT, "allure-results");
 const REPORT_DIR = path.join(ROOT, "allure-report");
 const HISTORY_DIR = path.join(ROOT, ".allure-history");
 const ALLURE_CLI = require.resolve("allure-commandline/bin/allure");
+let reportFinalized = false;
 
 function directoryHasFiles(directory) {
   return fs.existsSync(directory) && fs.readdirSync(directory).length > 0;
@@ -30,9 +31,14 @@ function preserveExistingHistory() {
 }
 
 function prepareAllureResults() {
+  resetReportFinalization();
   preserveExistingHistory();
   fs.rmSync(RESULTS_DIR, { recursive: true, force: true });
   fs.mkdirSync(RESULTS_DIR, { recursive: true });
+}
+
+function resetReportFinalization() {
+  reportFinalized = false;
 }
 
 function writeExecutorInfo() {
@@ -213,8 +219,26 @@ async function openReport() {
   console.log(`Allure report is live at ${url}`);
 }
 
+async function finalizeReport() {
+  if (reportFinalized) {
+    return;
+  }
+
+  await generateReport();
+
+  if (!process.env.CI && process.env.ALLURE_AUTO_OPEN !== "false") {
+    await openReport();
+  } else {
+    console.log("Skipping automatic report launch in CI or when ALLURE_AUTO_OPEN=false.");
+  }
+
+  reportFinalized = true;
+}
+
 module.exports = {
+  finalizeReport,
   generateReport,
   openReport,
   prepareAllureResults,
+  resetReportFinalization,
 };
