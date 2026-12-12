@@ -47,8 +47,20 @@ export class RegistrationPage {
    * @returns Promise<boolean> - true when the registration heading is visible
    */
   async isRegistrationPageDisplayed(): Promise<boolean> {
-    return await this.heading.isVisible();
-  }
+    try {
+        await this.heading.waitFor({
+            state: "visible",
+            timeout: 15000
+        });
+
+        return true;
+    } catch (error) {
+        console.error("Registration page heading was not visible.");
+        console.error("Current URL:", this.page.url());
+
+        return false;
+    }
+}
 
   /**
    * Submits valid customer details and accepts the privacy policy.
@@ -69,9 +81,17 @@ export class RegistrationPage {
    * Checks that account creation succeeded.
    * @returns Promise<boolean> - true when the confirmation heading is visible
    */
+
   async isAccountCreated(): Promise<boolean> {
-    return await this.accountCreatedHeading.isVisible();
+  try {
+    await this.accountCreatedHeading.waitFor({ state: "visible", timeout: 10000 });
+    return true;
+  } catch {
+    return false;
   }
+}
+  
+
 
   /**
    * Continues from the registration confirmation page.
