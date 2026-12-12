@@ -15,7 +15,7 @@ import { AccountPage } from "../../pages/AccountPage";
 import { RandomDataUtil } from "../../utils/dataGenerator";
 import { Helper } from "../../utils/helper";
 import * as allure from "allure-js-commons";
-
+// E2E test
 test(
   "End-to-end customer shopping flow @master @sanity @regression @web @e2e",
   async ({
