@@ -22,7 +22,7 @@ export class SearchResultsPage {
    * @returns Promise<boolean> - true when the product link is visible
    */
   async isProductVisible(productName: string): Promise<boolean> {
-    return this.page.getByRole("heading", { name: productName, exact: true }).isVisible();
+    return await this.page.getByRole("heading", { name: productName, exact: true }).isVisible();
   }
 
   /**
@@ -41,6 +41,6 @@ export class SearchResultsPage {
    * @returns Promise<boolean> - true when the results heading is visible
    */
   async areResultsDisplayed(): Promise<boolean> {
-    return this.resultsHeading.isVisible();
+    return await this.resultsHeading.isVisible();
   }
 }

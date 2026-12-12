@@ -49,7 +49,7 @@ test(
       expect(await homePage.isHomePageDisplayed()).toBeTruthy();
       await homePage.clickRegister();
       expect(await registrationPage.isRegistrationPageDisplayed()).toBeTruthy();
-      await registrationPage.registerCustomer(customer);
+      await registrationPage.registerCustomer(customer);  
       expect(await registrationPage.isAccountCreated()).toBeTruthy();
     });
 

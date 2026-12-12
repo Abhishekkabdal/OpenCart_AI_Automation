@@ -25,7 +25,7 @@ export class ProductPage {
    * @returns Promise<boolean> - true when the product heading is visible
    */
   async isProductDisplayed(productName: string): Promise<boolean> {
-    return this.page.getByRole("heading", { name: productName, exact: true, level: 1 }).isVisible();
+    return await this.page.getByRole("heading", { name: productName, exact: true, level: 1 }).isVisible();
   }
 
   /**
@@ -50,6 +50,6 @@ export class ProductPage {
    * @returns Promise<boolean> - true when the confirmation appears
    */
   async isProductAddedToCart(): Promise<boolean> {
-    return this.addToCartMessage.isVisible();
+    return await this.addToCartMessage.isVisible();
   }
 }

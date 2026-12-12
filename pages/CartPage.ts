@@ -31,7 +31,7 @@ export class CartPage {
    * @returns Promise<boolean> - true when the product row is visible
    */
   async isProductInCart(productName: string): Promise<boolean> {
-    return this.getProductRow(productName).isVisible();
+    return await this.getProductRow(productName).isVisible();
   }
 
   /**

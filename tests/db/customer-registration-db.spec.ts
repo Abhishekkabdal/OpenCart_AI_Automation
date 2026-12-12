@@ -21,7 +21,7 @@ const ADMIN_USERNAME = process.env.ADMIN_USERNAME;
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD;
 
 test(
-  "Register a customer and verify it in admin and MySQL @master @regression @db @e2e",
+  "Register a customer and verify it in admin and MySQL @master @regression @db",
   async ({
     adminCustomersPage,
     adminLoginPage,

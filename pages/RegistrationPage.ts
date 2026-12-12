@@ -47,7 +47,7 @@ export class RegistrationPage {
    * @returns Promise<boolean> - true when the registration heading is visible
    */
   async isRegistrationPageDisplayed(): Promise<boolean> {
-    return this.heading.isVisible();
+    return await this.heading.isVisible();
   }
 
   /**
@@ -70,7 +70,7 @@ export class RegistrationPage {
    * @returns Promise<boolean> - true when the confirmation heading is visible
    */
   async isAccountCreated(): Promise<boolean> {
-    return this.accountCreatedHeading.isVisible();
+    return await this.accountCreatedHeading.isVisible();
   }
 
   /**

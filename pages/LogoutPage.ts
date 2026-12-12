@@ -19,7 +19,7 @@ export class LogoutPage {
    * @returns Promise<boolean> - true when the logout message is visible
    */
   async isLogoutSuccessful(): Promise<boolean> {
-    return this.logoutMessage.isVisible();
+    return await this.logoutMessage.isVisible();
   }
 
   /**
