@@ -17,9 +17,9 @@ export default defineConfig({
   testDir: "./tests",
   globalSetup: "./scripts/allure-global-setup.js",
   globalTeardown: "./scripts/allure-global-teardown.js",
-  fullyParallel: true,
+  fullyParallel: false,
   retries: process.env.CI ? 2 : 0,
-  workers: process.env.CI ? 1 : undefined,
+  workers: 1,
   reporter: [
     ["list"],
     ["html", { open: "never", outputFolder: "reports" }],
@@ -74,7 +74,6 @@ export default defineConfig({
     ignoreHTTPSErrors: true,
     permissions: ["geolocation"],
   },
-  grep: /@master/,
   projects: [
     {
       name: "chromium",
