@@ -19,7 +19,13 @@ export class LogoutPage {
    * @returns Promise<boolean> - true when the logout message is visible
    */
   async isLogoutSuccessful(): Promise<boolean> {
-    return await this.logoutMessage.isVisible();
+    try {
+      await this.logoutMessage.waitFor({ state: "visible", timeout: 10000 });
+      return true;
+    } catch {
+      console.error("Logout confirmation message was not visible.");
+      return false;
+    }
   }
 
   /**

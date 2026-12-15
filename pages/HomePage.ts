@@ -24,7 +24,13 @@ export class HomePage {
    * @returns Promise<boolean> - true when the featured products are visible
    */
   async isHomePageDisplayed(): Promise<boolean> {
-    return this.featuredHeading.isVisible();
+    try {
+      await this.featuredHeading.waitFor({ state: "visible", timeout: 10000 });
+      return true;
+    } catch {
+      console.error("Home page featured heading was not visible.");
+      return false;
+    }
   }
 
   /**

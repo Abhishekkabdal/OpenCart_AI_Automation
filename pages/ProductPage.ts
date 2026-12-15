@@ -25,7 +25,15 @@ export class ProductPage {
    * @returns Promise<boolean> - true when the product heading is visible
    */
   async isProductDisplayed(productName: string): Promise<boolean> {
-    return await this.page.getByRole("heading", { name: productName, exact: true, level: 1 }).isVisible();
+    try {
+      await this.page
+        .getByRole("heading", { name: productName, exact: true, level: 1 })
+        .waitFor({ state: "visible", timeout: 10000 });
+      return true;
+    } catch {
+      console.error(`Product heading for "${productName}" was not visible.`);
+      return false;
+    }
   }
 
   /**
@@ -50,6 +58,12 @@ export class ProductPage {
    * @returns Promise<boolean> - true when the confirmation appears
    */
   async isProductAddedToCart(): Promise<boolean> {
-    return await this.addToCartMessage.isVisible();
+    try {
+      await this.addToCartMessage.waitFor({ state: "visible", timeout: 10000 });
+      return true;
+    } catch {
+      console.error("Product-added confirmation was not visible.");
+      return false;
+    }
   }
 }

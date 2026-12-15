@@ -16,6 +16,12 @@ export class AccountPage {
    * @returns Promise<boolean> - true when the account heading is visible
    */
   async isMyAccountPageDisplayed(): Promise<boolean> {
-    return await this.heading.isVisible();
+    try {
+      await this.heading.waitFor({ state: "visible", timeout: 10000 });
+      return true;
+    } catch {
+      console.error("My Account heading was not visible.");
+      return false;
+    }
   }
 }

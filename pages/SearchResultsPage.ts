@@ -22,7 +22,15 @@ export class SearchResultsPage {
    * @returns Promise<boolean> - true when the product link is visible
    */
   async isProductVisible(productName: string): Promise<boolean> {
-    return await this.page.getByRole("heading", { name: productName, exact: true }).isVisible();
+    try {
+      await this.page
+        .getByRole("heading", { name: productName, exact: true })
+        .waitFor({ state: "visible", timeout: 10000 });
+      return true;
+    } catch {
+      console.error(`Search result for "${productName}" was not visible.`);
+      return false;
+    }
   }
 
   /**
@@ -41,6 +49,12 @@ export class SearchResultsPage {
    * @returns Promise<boolean> - true when the results heading is visible
    */
   async areResultsDisplayed(): Promise<boolean> {
-    return await this.resultsHeading.isVisible();
+    try {
+      await this.resultsHeading.waitFor({ state: "visible", timeout: 10000 });
+      return true;
+    } catch {
+      console.error("Search results heading was not visible.");
+      return false;
+    }
   }
 }

@@ -22,7 +22,13 @@ export class CartPage {
    * @returns Promise<boolean> - true when the cart heading is visible
    */
   async isCartDisplayed(): Promise<boolean> {
-    return this.heading.isVisible();
+    try {
+      await this.heading.waitFor({ state: "visible", timeout: 10000 });
+      return true;
+    } catch {
+      console.error("Shopping cart heading was not visible.");
+      return false;
+    }
   }
 
   /**
@@ -31,7 +37,13 @@ export class CartPage {
    * @returns Promise<boolean> - true when the product row is visible
    */
   async isProductInCart(productName: string): Promise<boolean> {
-    return await this.getProductRow(productName).isVisible();
+    try {
+      await this.getProductRow(productName).waitFor({ state: "visible", timeout: 10000 });
+      return true;
+    } catch {
+      console.error(`Cart row for "${productName}" was not visible.`);
+      return false;
+    }
   }
 
   /**
